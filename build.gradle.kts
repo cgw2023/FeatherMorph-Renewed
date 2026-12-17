@@ -13,7 +13,9 @@ val supportedMinecraftTargets = listOf(
     "26.1.1",
     "26.1.2",
     "26.2",
-    "26.3"
+    "26.3",
+    "26.4"
+
 )
 
 val paperDevBundleVersions = mapOf(
@@ -21,12 +23,13 @@ val paperDevBundleVersions = mapOf(
     "26.1.1" to "26.1.1.build.29-alpha",
     "26.1.2" to "26.1.2.build.72-stable",
     "26.2" to "26.2.build.123-stable",
-    "26.3" to "26.3.build.49-alpha"
+    "26.3" to "26.3.build.49-alpha",
+    "26.4" to "26.4.build.67-alpha"
 )
 
 val mcTarget = providers.gradleProperty("mc_target")
     .orElse(providers.gradleProperty("mc_version"))
-    .getOrElse("26.2")
+    .getOrElse("26.4")
 
 require(mcTarget in supportedMinecraftTargets) {
     "Unsupported mc_target '$mcTarget'. Valid targets: ${supportedMinecraftTargets.joinToString()}"
