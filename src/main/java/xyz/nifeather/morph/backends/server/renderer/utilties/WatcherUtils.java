@@ -34,7 +34,7 @@ public class WatcherUtils
         }
 
         var nmsWorld = nmsRec.nmsWorld();
-        var tracking = nmsWorld.spigotConfig.playerTrackingRange + 1;
+        var tracking = nmsWorld.paperConfig().entities.trackingRange.player + 1;
         var sourceLocation = sourcePlayer.getLocation();
         players.removeIf(p -> sourceLocation.distance(p.getLocation()) > tracking);
 
